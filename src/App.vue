@@ -90,6 +90,22 @@ function stop(audio) {
   audio.pause()
   audio.fastSeek(0)
 }
+
+function save() {
+  let text = ""
+  for (const line of data.novel) {
+    text += line + "\n"
+  }
+  const blob = new Blob([text], { type: "text/plain" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "novel.txt";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
 </script>
 
 <template>
@@ -99,6 +115,7 @@ function stop(audio) {
         <div>
           <button @click="playAll">再生</button>
           <button @click="data.select = data.novel.length">停止</button>
+          <button @click="save">保存</button>
           <button @click="data.soundPage = 0">0</button>
           <button @click="data.soundPage = 1">1</button>
           <button @click="data.soundPage = 2">2</button>
