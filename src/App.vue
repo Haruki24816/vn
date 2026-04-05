@@ -60,11 +60,11 @@ function removeSound(lineNumber) {
 }
 
 async function playAll() {
-  if (data.select > 10) {
-    const element = document.getElementById(data.select - 10)
-    element.scrollIntoView()
-  }
   while (data.select < data.novel.length) {
+    if (data.select > 10) {
+      const element = document.getElementById(data.select - 10)
+      element.scrollIntoView()
+    }
     const line = data.novel[data.select]
     if (line.split(";")[1] != undefined) {
       const soundName = line.split(";")[1]
